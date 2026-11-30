@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1255" width="100%" height="100%" font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <filter id="codeShadow" x="-2%" y="-4%" width="104%" height="112%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#020617" flood-opacity="0.25" />
+    </filter>
+
+    
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+    </marker>
+
+    
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+    <linearGradient id="headerAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="50%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#e11d48" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="1100" height="1255" fill="url(#bgGrad)" />
+  <rect width="1100" height="8" fill="url(#headerAccent)" />
+
+  
+  <g transform="translate(550, 54)" text-anchor="middle">
+    <rect x="-135" y="-22" width="270" height="28" rx="14" fill="#dbeafe" />
+    <text y="-4" font-size="12" font-weight="700" letter-spacing="1.5" fill="#1d4ed8">DNS ARCHITECTURE CHEAT SHEET</text>
+
+    <text y="36" font-size="36" font-weight="800" fill="#0f172a" letter-spacing="-0.5">Decoding the 5 Numbers in a DNS SOA Record</text>
+    <text y="66" font-size="16" fill="#475569">How Primary &amp; Secondary nameservers stay in sync — and how long resolvers remember "Not Found"</text>
+  </g>
+
+  
+  <g transform="translate(60, 148)">
+    <rect width="980" height="235" rx="14" fill="#0f172a" filter="url(#codeShadow)" />
+
+    
+    <rect width="980" height="36" rx="14" fill="#1e293b" />
+    <rect y="20" width="980" height="16" fill="#1e293b" />
+    <circle cx="24" cy="18" r="6" fill="#ef4444" />
+    <circle cx="44" cy="18" r="6" fill="#f59e0b" />
+    <circle cx="64" cy="18" r="6" fill="#10b981" />
+    <text x="490" y="23" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#94a3b8">example.com.zone — Start of Authority (SOA) Record</text>
+
+    
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16">
+      <text x="32" y="68" fill="#e2e8f0">
+        <tspan fill="#38bdf8" font-weight="700">example.com.</tspan>
+        <tspan fill="#94a3b8">   IN   </tspan>
+        <tspan fill="#f472b6" font-weight="700">SOA</tspan>
+        <tspan fill="#cbd5e1">   ns1.example.com. hostmaster.example.com. (</tspan>
+      </text>
+
+      
+      <rect x="68" y="80" width="126" height="24" rx="5" fill="#1d4ed8" fill-opacity="0.45" stroke="#3b82f6" stroke-width="1" />
+      <text x="76" y="97" fill="#93c5fd" font-weight="700">2026113001</text>
+      <text x="235" y="97" fill="#64748b">; <tspan fill="#93c5fd" font-weight="700">1. SERIAL</tspan>  — Zone version number (YYYYMMDDnn)</text>
+
+      
+      <rect x="68" y="108" width="66" height="24" rx="5" fill="#047857" fill-opacity="0.45" stroke="#10b981" stroke-width="1" />
+      <text x="76" y="125" fill="#6ee7b7" font-weight="700">7200</text>
+      <text x="235" y="125" fill="#64748b">; <tspan fill="#6ee7b7" font-weight="700">2. REFRESH</tspan> — Normal sync check every 2 hours (OK)</text>
+
+      
+      <rect x="68" y="136" width="56" height="24" rx="5" fill="#b45309" fill-opacity="0.45" stroke="#f59e0b" stroke-width="1" />
+      <text x="76" y="153" fill="#fcd34d" font-weight="700">900</text>
+      <text x="235" y="153" fill="#64748b">; <tspan fill="#fcd34d" font-weight="700">3. RETRY</tspan>   — If Primary is down, retry every 15 mins</text>
+
+      
+      <rect x="68" y="164" width="86" height="24" rx="5" fill="#be123c" fill-opacity="0.45" stroke="#f43f5e" stroke-width="1" />
+      <text x="76" y="181" fill="#fda4af" font-weight="700">1209600</text>
+      <text x="235" y="181" fill="#64748b">; <tspan fill="#fda4af" font-weight="700">4. EXPIRE</tspan>  — Stop answering after 14 days of failure</text>
+
+      
+      <rect x="68" y="192" width="56" height="24" rx="5" fill="#6d28d9" fill-opacity="0.45" stroke="#a855f7" stroke-width="1" />
+      <text x="76" y="209" fill="#d8b4fe" font-weight="700">300</text>
+      <text x="235" y="209" fill="#64748b">; <tspan fill="#d8b4fe" font-weight="700">5. MINIMUM</tspan> — Cache NXDOMAIN ("Not Found") for 5 mins</text>
+
+      <text x="32" y="227" fill="#cbd5e1">)</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(60, 400)">
+    <rect width="980" height="224" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#cardShadow)" />
+
+    
+    <text x="24" y="28" font-size="13.5" font-weight="800" fill="#0f172a" letter-spacing="0.4">HOW NUMBERS 1–4 WORK TOGETHER: SECONDARY LIFECYCLE &amp; DNS RESPONSES</text>
+    <text x="956" y="28" text-anchor="end" font-size="12" font-weight="600" fill="#64748b">Primary (Source of Truth)  ⇄  Secondary (Replica)</text>
+    <line x1="24" y1="40" x2="956" y2="40" stroke="#f1f5f9" stroke-width="2" />
+
+    
+    <line x1="80" y1="120" x2="900" y2="120" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" />
+
+    
+    <line x1="80" y1="120" x2="340" y2="120" stroke="#10b981" stroke-width="5" />
+    <circle cx="80" cy="120" r="9" fill="#2563eb" stroke="#ffffff" stroke-width="3" />
+    <text x="80" y="94" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">① SERIAL</text>
+    <text x="80" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Check Version</text>
+    <rect x="28" y="152" width="104" height="19" rx="5" fill="#dbeafe" />
+    <text x="80" y="165" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#1d4ed8">NOERROR / AXFR</text>
+
+    
+    <rect x="142" y="80" width="136" height="23" rx="11.5" fill="#d1fae5" stroke="#34d399" />
+    <text x="210" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">② REFRESH (2h · OK)</text>
+    <text x="210" y="143" text-anchor="middle" font-size="11" fill="#047857" font-weight="600">Healthy sync polling</text>
+    <rect x="150" y="152" width="120" height="19" rx="5" fill="#ecfdf5" />
+    <text x="210" y="165" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#059669">NOERROR (Fresh)</text>
+
+    
+    <circle cx="340" cy="120" r="9" fill="#f59e0b" stroke="#ffffff" stroke-width="3" />
+    <text x="340" y="94" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">Primary Down!</text>
+    <text x="340" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">Sync Timeout</text>
+    <rect x="292" y="152" width="96" height="19" rx="5" fill="#fef3c7" />
+    <text x="340" y="165" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#b45309">SERVFAIL* (sync)</text>
+
+    
+    <line x1="340" y1="120" x2="640" y2="120" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8,6" />
+
+    
+    <path d="M 355 110 Q 395 75 435 110" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrowOrange)" />
+    <path d="M 448 110 Q 490 75 532 110" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrowOrange)" />
+    <path d="M 545 110 Q 588 75 630 110" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrowOrange)" />
+
+    <rect x="412" y="50" width="156" height="21" rx="10.5" fill="#fef3c7" stroke="#f59e0b" />
+    <text x="490" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#b45309">③ RETRY (jump every 15m)</text>
+    <text x="490" y="143" text-anchor="middle" font-size="11" fill="#b45309" font-weight="600">Periodic retry hops to Primary</text>
+    <rect x="415" y="152" width="150" height="19" rx="5" fill="#fffbeb" />
+    <text x="490" y="165" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#d97706">NOERROR (Cached)</text>
+
+    
+    <line x1="640" y1="120" x2="880" y2="120" stroke="#e11d48" stroke-width="5" />
+    <rect x="665" y="80" width="155" height="23" rx="11.5" fill="#ffe4e6" stroke="#fda4af" />
+    <text x="742" y="95" text-anchor="middle" font-size="11" font-weight="800" fill="#be123c">④ EXPIRE (14 days)</text>
+    <text x="742" y="143" text-anchor="middle" font-size="11" fill="#be123c" font-weight="600">Zone data is too old</text>
+
+    
+    <circle cx="880" cy="120" r="9" fill="#e11d48" stroke="#ffffff" stroke-width="3" />
+    <text x="880" y="94" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be123c">Expired!</text>
+    <text x="880" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">Stops Answering</text>
+    <rect x="828" y="152" width="104" height="19" rx="5" fill="#ffe4e6" />
+    <text x="880" y="165" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#be123c">SERVFAIL / REFUSED</text>
+
+    
+    <rect x="24" y="182" width="932" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1" />
+    <text x="34" y="200" font-size="11" fill="#475569">
+      <tspan font-weight="700" fill="#0f172a">DNS Responses:</tspan>
+      <tspan font-family="monospace" font-weight="700" fill="#059669"> NOERROR</tspan> = normal answer/sync  ·
+      <tspan font-family="monospace" font-weight="700" fill="#dc2626"> SERVFAIL</tspan> = upstream/zone failure or expired zone  ·
+      <tspan font-family="monospace" font-weight="700" fill="#7e22ce"> NXDOMAIN</tspan> = non-existent name (#5 MINIMUM)
+    </text>
+  </g>
+
+  
+
+  
+  <g transform="translate(60, 638)">
+    <rect width="478" height="142" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#cardShadow)" />
+    <path d="M 12 0 L 466 0 Q 478 0 478 12 L 478 42 L 0 42 L 0 12 Q 0 0 12 0 Z" fill="#eff6ff" />
+    <circle cx="24" cy="21" r="12" fill="#2563eb" />
+    <text x="24" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">1</text>
+    <text x="46" y="26" font-size="15" font-weight="800" fill="#1e3a8a">SERIAL — The Version Number</text>
+    <rect x="330" y="9" width="134" height="24" rx="6" fill="#dbeafe" />
+    <text x="397" y="25" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#1d4ed8">2026113001</text>
+
+    <text x="20" y="64" font-size="13.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">What it does:</tspan> Tells secondary servers if the zone has changed.</text>
+    <text x="20" y="85" font-size="13.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">The Rule:</tspan> Always <tspan font-weight="700" fill="#2563eb">increment</tspan> on edits. If Serial isn't higher, changes</text>
+    <text x="20" y="103" font-size="13.5" fill="#334155">are ignored! Standard format: <tspan font-family="monospace" font-weight="700" fill="#0f172a">YYYYMMDDnn</tspan> (nn = daily edit #).</text>
+    <rect x="20" y="113" width="438" height="20" rx="4" fill="#f8fafc" />
+    <text x="28" y="127" font-size="12" font-weight="600" fill="#2563eb">💡 Memory Hook: Stamp version — like a release tag (v2.1 → v2.2).</text>
+  </g>
+
+  
+  <g transform="translate(562, 638)">
+    <rect width="478" height="142" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="1.2" filter="url(#cardShadow)" />
+    <path d="M 12 0 L 466 0 Q 478 0 478 12 L 478 42 L 0 42 L 0 12 Q 0 0 12 0 Z" fill="#ecfdf5" />
+    <circle cx="24" cy="21" r="12" fill="#059669" />
+    <text x="24" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">2</text>
+    <text x="46" y="26" font-size="15" font-weight="800" fill="#064e3b">REFRESH — Normal Check-In Timer</text>
+    <rect x="330" y="9" width="134" height="24" rx="6" fill="#d1fae5" />
+    <text x="397" y="25" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#047857">7200s (2 hrs)</text>
+
+    <text x="20" y="64" font-size="13.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">What it does:</tspan> How often secondary servers ask the primary:</text>
+    <text x="20" y="84" font-size="13.5" fill="#047857" font-style="italic">"Hey, is your Serial number higher than mine?"</text>
+    <text x="20" y="103" font-size="13.5" fill="#334155">If yes, they pull updated zone records (AXFR/IXFR) — green = healthy.</text>
+    <rect x="20" y="113" width="438" height="20" rx="4" fill="#f0fdf4" />
+    <text x="28" y="127" font-size="12" font-weight="600" fill="#059669">💡 Memory Hook: Regular check — pressing "Check Mail" every 2 hrs.</text>
+  </g>
+
+  
+  <g transform="translate(60, 794)">
+    <rect width="478" height="142" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#cardShadow)" />
+    <path d="M 12 0 L 466 0 Q 478 0 478 12 L 478 42 L 0 42 L 0 12 Q 0 0 12 0 Z" fill="#fffbeb" />
+    <circle cx="24" cy="21" r="12" fill="#d97706" />
+    <text x="24" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">3</text>
+    <text x="46" y="26" font-size="15" font-weight="800" fill="#78350f">RETRY — Panic / Faster Polling</text>
+    <rect x="330" y="9" width="134" height="24" rx="6" fill="#fef3c7" />
+    <text x="397" y="25" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#b45309">900s (15 mins)</text>
+
+    <text x="20" y="64" font-size="13.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">What it does:</tspan> Replaces Refresh if the primary doesn't respond.</text>
+    <text x="20" y="85" font-size="13.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">The Rule:</tspan> Always set <tspan font-weight="700" fill="#d97706">shorter than Refresh</tspan> so secondaries</text>
+    <text x="20" y="103" font-size="13.5" fill="#334155">catch up quickly the moment the primary comes back online.</text>
+    <rect x="20" y="113" width="438" height="20" rx="4" fill="#f8fafc" />
+    <text x="28" y="127" font-size="12" font-weight="600" fill="#b45309">💡 Memory Hook: Re-dial on fail — hop back and knock every 15m.</text>
+  </g>
+
+  
+  <g transform="translate(562, 794)">
+    <rect width="478" height="142" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" filter="url(#cardShadow)" />
+    <path d="M 12 0 L 466 0 Q 478 0 478 12 L 478 42 L 0 42 L 0 12 Q 0 0 12 0 Z" fill="#fff1f2" />
+    <circle cx="24" cy="21" r="12" fill="#e11d48" />
+    <text x="24" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">4</text>
+    <text x="46" y="26" font-size="15" font-weight="800" fill="#881337">EXPIRE — The "Sell-By" Date</text>
+    <rect x="318" y="9" width="146" height="24" rx="6" fill="#ffe4e6" />
+    <text x="391" y="25" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#be123c">1209600s (14d)</text>
+
+    <text x="20" y="64" font-size="13.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">What it does:</tspan> Max time a secondary trusts its cached copy</text>
+    <text x="20" y="84" font-size="13.5" fill="#334155">without hearing from the primary. After 14 days, it <tspan font-weight="700" fill="#e11d48">stops</tspan></text>
+    <text x="20" y="103" font-size="13.5" fill="#334155"><tspan font-weight="700" fill="#e11d48">answering queries</tspan> (returning SERVFAIL) rather than serving stale IPs.</text>
+    <rect x="20" y="113" width="438" height="20" rx="4" fill="#f8fafc" />
+    <text x="28" y="127" font-size="12" font-weight="600" fill="#be123c">💡 Memory Hook: Evict stale zone — toss out after 2 weeks.</text>
+  </g>
+
+  
+  <g transform="translate(60, 950)">
+    <rect width="980" height="114" rx="12" fill="#ffffff" stroke="#a855f7" stroke-width="1.3" filter="url(#cardShadow)" />
+    <path d="M 12 0 L 968 0 Q 980 0 980 12 L 980 38 L 0 38 L 0 12 Q 0 0 12 0 Z" fill="#faf5ff" />
+    <circle cx="24" cy="19" r="11" fill="#7e22ce" />
+    <text x="24" y="23" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">5</text>
+    <text x="44" y="24" font-size="14.5" font-weight="800" fill="#3b0764">MINIMUM (Negative Caching TTL) — Remembering "Does Not Exist"</text>
+    <rect x="826" y="7" width="138" height="24" rx="6" fill="#f3e8ff" />
+    <text x="895" y="23" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#6b21a8">300s (5 mins)</text>
+
+    <text x="20" y="58" font-size="13.5" fill="#334155"><tspan font-weight="700" fill="#0f172a">What it does (RFC 2308):</tspan> Tells resolvers how long to cache <tspan font-weight="700" fill="#7e22ce">NXDOMAIN ("Not Found")</tspan> responses (e.g., <tspan font-family="monospace" fill="#0f172a">typo.example.com</tspan>) — not normal record TTLs.</text>
+    <rect x="20" y="74" width="940" height="24" rx="4" fill="#faf5ff" />
+    <text x="28" y="90" font-size="12.5" font-weight="600" fill="#7e22ce">💡 Memory Hook: Missing cache — keep low (60s–300s) so new subdomains resolve quickly.</text>
+  </g>
+
+  
+  <g transform="translate(60, 1080)">
+    <rect width="980" height="154" rx="14" fill="#0f172a" filter="url(#codeShadow)" />
+
+    
+    <text x="24" y="28" font-size="13" font-weight="800" letter-spacing="1.8" fill="#94a3b8">EASY TO REMEMBER — ORDER &amp; MNEMONIC</text>
+
+    
+    
+    <g transform="translate(24, 48)">
+      <rect width="38" height="38" rx="8" fill="#4f46e5" />
+      <text x="19" y="26" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">S</text>
+      <text x="46" y="15" font-size="14" font-weight="800" fill="#ffffff">Serial</text>
+      <text x="46" y="32" font-size="11.5" fill="#94a3b8">Stamp version</text>
+    </g>
+
+    
+    <g transform="translate(154, 48)">
+      <rect width="38" height="38" rx="8" fill="#059669" />
+      <text x="19" y="26" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">R</text>
+      <text x="46" y="15" font-size="14" font-weight="800" fill="#ffffff">Refresh</text>
+      <text x="46" y="32" font-size="11.5" fill="#94a3b8">Regular check</text>
+    </g>
+
+    
+    <g transform="translate(284, 48)">
+      <rect width="38" height="38" rx="8" fill="#d97706" />
+      <text x="19" y="26" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">R</text>
+      <text x="46" y="15" font-size="14" font-weight="800" fill="#ffffff">Retry</text>
+      <text x="46" y="32" font-size="11.5" fill="#94a3b8">Re-dial on fail</text>
+    </g>
+
+    
+    <g transform="translate(410, 48)">
+      <rect width="38" height="38" rx="8" fill="#dc2626" />
+      <text x="19" y="26" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">E</text>
+      <text x="46" y="15" font-size="14" font-weight="800" fill="#ffffff">Expire</text>
+      <text x="46" y="32" font-size="11.5" fill="#94a3b8">Evict stale zone</text>
+    </g>
+
+    
+    <g transform="translate(536, 48)">
+      <rect width="38" height="38" rx="8" fill="#7e22ce" />
+      <text x="19" y="26" text-anchor="middle" font-size="20" font-weight="800" fill="#ffffff">M</text>
+      <text x="46" y="15" font-size="14" font-weight="800" fill="#ffffff">Minimum</text>
+      <text x="46" y="32" font-size="11.5" fill="#94a3b8">Missing cache</text>
+    </g>
+
+    
+    <text x="24" y="124" font-size="12.5" font-weight="700" fill="#cbd5e1">
+      Phrase: <tspan fill="#f8fafc">"Some Really Really Easy Mnemonics"</tspan> <tspan fill="#64748b">·</tspan> <tspan fill="#94a3b8" font-weight="600">All times in seconds</tspan>
+    </text>
+
+    
+    <g transform="translate(668, 22)">
+      <rect width="288" height="110" rx="12" fill="#162032" stroke="#283548" stroke-width="1.5" />
+      <text x="144" y="29" text-anchor="middle" font-size="11.5" font-weight="800" letter-spacing="1.2" fill="#94a3b8">GOLDEN RATIO RULE</text>
+      <text x="144" y="58" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="800">
+        <tspan fill="#fbbf24">Retry</tspan>
+        <tspan fill="#94a3b8"> &lt; </tspan>
+        <tspan fill="#34d399">Refresh</tspan>
+        <tspan fill="#94a3b8"> &lt;&lt; </tspan>
+        <tspan fill="#f87171">Expire</tspan>
+      </text>
+      <text x="144" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700">
+        <tspan fill="#fbbf24">(15m)</tspan>
+        <tspan fill="#64748b"> &lt; </tspan>
+        <tspan fill="#34d399">(2h)</tspan>
+        <tspan fill="#64748b"> &lt;&lt; </tspan>
+        <tspan fill="#f87171">(14d)</tspan>
+      </text>
+    </g>
+  </g>
+</svg>
